@@ -480,9 +480,14 @@ public struct NaturalLanguageDateParser {
     private func parseSlashDate(_ token: String, baseDate: Date) -> Date? {
         let parts = token.split(separator: "/")
         guard parts.count >= 2,
-              let month = Int(parts[0]),
-              let day = Int(parts[1]),
-              month >= 1, month <= 12, day >= 1, day <= 31 else { return nil }
+              let first = Int(parts[0]),
+              let second = Int(parts[1]) else { return nil }
+
+        // Detect locale: EU uses day/month, US uses month/day
+        let usesEUFormat = Locale.current.language.region?.identifier != "US"
+        let month = usesEUFormat ? second : first
+        let day = usesEUFormat ? first : second
+        guard month >= 1, month <= 12, day >= 1, day <= 31 else { return nil }
 
         var components = calendar.dateComponents([.year], from: baseDate)
         components.month = month
