@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="852" height="146" viewBox="0 0 852 146" role="img" aria-labelledby="name description">
+  <title id="name">Parsing a French task</title>
+  <desc id="description">Préparer mon exposé stays in the title, including the word mon. The parser reads demain as tomorrow and de 14h à 16h as a two-hour time range.</desc>
+  <style>
+    svg { background: #fff; color: #1f2328; fill: currentColor }
+    .note { fill: #59636e }
+    .match { color: #075ec8 }
+    @media (prefers-color-scheme: dark) {
+      svg { background: #0d1117; color: #f0f6fc }
+      .note { fill: #b6c0cd }
+      .match { color: #72baff }
+    }
+  </style>
+  <g text-anchor="middle">
+    <g font-family="Georgia, 'Times New Roman', serif" font-size="43">
+      <text x="217" y="56" textLength="390" lengthAdjust="spacingAndGlyphs">Préparer <tspan font-style="italic">mon</tspan> exposé</text>
+      <text x="497" y="56" textLength="140" lengthAdjust="spacingAndGlyphs">demain</text>
+      <text x="706" y="56" textLength="248" lengthAdjust="spacingAndGlyphs">de 14h à 16h</text>
+    </g>
+    <g fill="none" stroke-width="2" stroke="currentColor" stroke-linecap="round" class="match">
+      <path stroke="#8794a2" d="M22 70 Q22 78 31 78 H208 Q217 78 217 87 Q217 78 226 78 H403 Q412 78 412 70"/>
+      <path d="M426 70 Q426 78 435 78 H488 Q497 78 497 87 Q497 78 506 78 H558 Q567 78 567 70"/>
+      <path d="M582 70 Q582 78 591 78 H697 Q706 78 706 87 Q706 78 715 78 H821 Q830 78 830 70"/>
+    </g>
+    <g font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="27" class="note">
+      <text x="217" y="122">task title</text>
+      <text x="497" y="122">tomorrow</text>
+      <text x="706" y="122">14:00–16:00 (2 h)</text>
+    </g>
+  </g>
+</svg>
